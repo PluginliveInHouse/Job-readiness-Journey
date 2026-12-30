@@ -60,7 +60,8 @@ def followups(db, parent_id, outcome):
 
     journey = UUID(journey)
     next_steps = []
-    if workflow in ("WF-02", "WF-03", "WF-04", "WF-07", "WF-09"):
+    # The Readiness Index starts with the first role-test score: Behaviour alone is not readiness.
+    if workflow in ("WF-04", "WF-07", "WF-09"):
         next_steps.append(("WF-10", "readiness.requested", {"narrative": True}))
     state = outcome.get("state")
     if workflow in ("WF-04", "WF-07"):
